@@ -1,5 +1,6 @@
 package com.pluralsight.demo.internship.service;
 import java.util.stream.Collectors;
+import org.springframework.beans.factory.annotation.Value;
 
 import com.pluralsight.demo.internship.model.Candidate;
 import com.pluralsight.demo.internship.repository.CandidateRepository;
@@ -12,6 +13,9 @@ import java.util.List;
 public class CandidateService {
 
     private final CandidateRepository candidateRepository;
+
+    @Value("${candidates.visible-by-default}")
+    private boolean visibleByDefault;
 
     public CandidateService(CandidateRepository candidateRepository) {
         this.candidateRepository = candidateRepository;
@@ -29,6 +33,7 @@ public class CandidateService {
 
     public Candidate createCandidate(Candidate candidate) {
         candidate.setRegisteredAt(LocalDateTime.now());
+        candidate.setVisible(visibleByDefault);
         return candidateRepository.save(candidate);
     }
 
